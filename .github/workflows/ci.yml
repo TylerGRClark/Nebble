@@ -56,14 +56,21 @@ jobs:
           ./gitleaks git --config "$RUNNER_TEMP/trusted.toml" --redact=100 --log-opts="HEAD" "$GITHUB_WORKSPACE"
 
   dependencies:
-    name: Dependency review
-    if: github.event_name == 'pull_request'
+    name: Python dependency audit
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fail-on-severity: high
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Audit direct and transitive requirements
+        run: |
+          python -m pip install --only-binary=:all: pip-audit==2.10.0
+          python -m pip install --only-binary=:all: --target "$RUNNER_TEMP/packages" -r tools/requirements.txt
+          pip-audit --path "$RUNNER_TEMP/packages" --progress-spinner off
 
   codeql:
     name: CodeQL (Python)
