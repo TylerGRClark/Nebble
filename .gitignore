@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+.venv/
+__pycache__/
+*.keystore
+*.jks
+*.pem
+evidence/
+masters/
+
+.venv/
+docs/handbook/archive/

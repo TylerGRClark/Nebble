@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "scenes": [
+    {
+      "id": "trial",
+      "title": "Synthetic trial",
+      "projection": "mono-equirect",
+      "yawDeg": 0,
+      "image": "trees",
+      "audio": "wind",
+      "thumbnail": "small",
+      "access": "included"
+    }
+  ],
+  "packs": [
+    {
+      "id": "starter",
+      "sceneIds": [
+        "trial"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "trees",
+      "revision": 1,
+      "role": "image",
+      "sourceIds": [
+        "sample-trees"
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "path": "media/v1/trees.webp",
+          "bytes": 100,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "mime": "image/webp",
+          "width": 4096,
+          "height": 2048
+        }
+      ]
+    },
+    {
+      "id": "wind",
+      "revision": 1,
+      "role": "audio",
+      "sourceIds": [
+        "sample-wind"
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "path": "media/v1/wind.ogg",
+          "bytes": 100,
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "mime": "audio/ogg",
+          "durationSeconds": 60
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "revision": 1,
+      "role": "thumbnail",
+      "sourceIds": [
+        "sample-trees"
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "path": "media/v1/small.webp",
+          "bytes": 100,
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "mime": "image/webp",
+          "width": 512,
+          "height": 256
+        }
+      ]
+    }
+  ]
+}
