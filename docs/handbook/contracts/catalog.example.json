@@ -10,7 +10,12 @@
       "image": "trees",
       "audio": "wind",
       "thumbnail": "small",
-      "access": "included"
+      "access": "included",
+      "setting": "woodland",
+      "tags": [
+        "forest",
+        "quiet"
+      ]
     }
   ],
   "packs": [
@@ -37,7 +42,18 @@
           "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
           "mime": "image/webp",
           "width": 4096,
-          "height": 2048
+          "height": 2048,
+          "encoding": "webp"
+        },
+        {
+          "id": "high",
+          "path": "media/v1/trees.ktx2",
+          "bytes": 200,
+          "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+          "mime": "image/ktx2",
+          "encoding": "uastc",
+          "width": 8192,
+          "height": 4096
         }
       ]
     },
@@ -77,6 +93,20 @@
           "height": 256
         }
       ]
+    }
+  ],
+  "credits": [
+    {
+      "id": "sample-trees",
+      "title": "Trees",
+      "creator": "Synthetic fixture",
+      "license": "Example only"
+    },
+    {
+      "id": "sample-wind",
+      "title": "Wind",
+      "creator": "Synthetic fixture",
+      "license": "Example only"
     }
   ]
 }

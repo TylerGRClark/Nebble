@@ -43,7 +43,7 @@ For Bluetooth, test discovery, permission, real data, reconnect after sleep and 
 
 Report the user problem, minimal experiment, representative inputs, measured result and estimated cost of maintaining it. Recommend defer, extend WebXR or trial a named native option. Retain the still viewer until the replacement is accepted.
 
-Save results in `evidence/09/` with ticket ID, build or content revision, steps, observed result, pass/fail/unverified, limitations and the next decision. The implementer owns code and automated checks. Tyler owns product choices, physical acceptance and external releases. Use actual hardware for device claims. A missing device leaves its own result open.
+Follow the [phase handoff](../../README.md#phase-handoff) and update the [phase 09 results](../../../results/09.md).
 
 ## Research on demand
 

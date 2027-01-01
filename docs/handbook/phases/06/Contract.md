@@ -59,7 +59,7 @@ Repeat on the same release candidate in physical Quest 2 and Quest 3 browsers. R
 
 Hand off cold, warm and disconnected results per model and route, verified repair behavior, measured peak storage and rollback notes. Missing physical Quest 3 data blocks a dual-device release claim. Document which sessions remain usable offline.
 
-Save results in `evidence/06/` with ticket ID, build or content revision, steps, observed result, pass/fail/unverified, limitations and the next decision. The implementer owns code and automated checks. Tyler owns product choices, physical acceptance and external releases. Use actual hardware for device claims. A missing device leaves its own result open.
+Follow the [phase handoff](../../README.md#phase-handoff) and update the [phase 06 results](../../../results/06.md).
 
 ## Research on demand
 

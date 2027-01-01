@@ -49,13 +49,13 @@ Implement one pure access decision with injected test grants. Included content a
 - Renaming a title or revising a file preserves favorites. A purchased-only fixture without a grant stays inaccessible even when downloaded.
 - Reject any public pilot build containing restricted entries or unapproved files. Keep sandbox fixtures outside the distribution directory.
 
-Run the bundled Python check as a reference test. Port the same cases to CI in TypeScript. It verifies example relationships, not the existence of real files or commercial authorization.
+Run the bundled Python check as a reference test. Follow the [catalog compatibility rules](../../contracts/README.md#publication-and-reader-compatibility) for strict publishing and tolerant reading. Port the same cases to CI in TypeScript. It verifies example relationships, not the existence of real files or commercial authorization.
 
 ## Exit and handoff
 
 Hand off a clean-checkout build, validator fixtures, access policy tests, module owners and a stable test origin. Report source revision and test command output. Open 02, 03 and 04 as inputs become available. Record the intended stable origin before testers save valued data.
 
-Save results in `evidence/01/` with ticket ID, build or content revision, steps, observed result, pass/fail/unverified, limitations and the next decision. The implementer owns code and automated checks. Tyler owns product choices, physical acceptance and external releases. Use actual hardware for device claims. A missing device leaves its own result open.
+Follow the [phase handoff](../../README.md#phase-handoff) and update the [phase 01 results](../../../results/01.md).
 
 ## Research on demand
 

@@ -26,3 +26,9 @@ python3 -m venv .venv
 The [sample data](docs/handbook/contracts/catalog.example.json) is synthetic. The checks cover schema validation, cross-references and simulated access decisions. They do not verify real purchases, media rights or headset performance.
 
 Keep signing keys, raw media, private research archives and completed tester logs out of this repository.
+
+## Project records and licensing
+
+See the [phase results](docs/results/README.md) for sanitized handoffs. Historical excerpts are included with the phase contracts. Full research archives and raw tester records remain separate.
+
+No open-source license has been selected for Nebble. Third-party materials retain their own terms.
