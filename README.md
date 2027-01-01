@@ -19,7 +19,7 @@ From the repository root on Linux, run the following commands with Python 3 inst
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install 'jsonschema>=4.18,<5'
+.venv/bin/python -m pip install -r tools/requirements.txt
 .venv/bin/python docs/handbook/contracts/check.py
 ```
 

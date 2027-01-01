@@ -29,6 +29,7 @@ jobs:
           python-version: '3.12'
       - run: "python -m pip install --only-binary=:all: -r tools/requirements.txt"
       - run: python docs/handbook/contracts/check.py
+      - run: python -m unittest discover -s tools
       - run: python tools/check_docs.py
 
   secrets-scan:
@@ -43,17 +44,17 @@ jobs:
       - name: Verify Gitleaks release and scan reachable history
         env:
           VERSION: '8.30.1'
+          ARCHIVE_SHA256: '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb'
         run: |
           set -euo pipefail
           archive="gitleaks_${VERSION}_linux_x64.tar.gz"
           url="https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}"
           cd "$RUNNER_TEMP"
           curl -fsSL --retry 3 "$url/$archive" -o "$archive"
-          curl -fsSL --retry 3 "$url/gitleaks_${VERSION}_checksums.txt" -o checksums
-          awk -v file="$archive" '$2 == file { print }' checksums | sha256sum --check --strict -
+          echo "$ARCHIVE_SHA256  $archive" | sha256sum --check --strict -
           tar -xzf "$archive" gitleaks
           printf '[extend]\nuseDefault = true\n' > trusted.toml
-          ./gitleaks git --config "$RUNNER_TEMP/trusted.toml" --redact=100 --log-opts="HEAD" "$GITHUB_WORKSPACE"
+          ./gitleaks git --config "$RUNNER_TEMP/trusted.toml" --ignore-gitleaks-allow --redact=100 --log-opts="HEAD" "$GITHUB_WORKSPACE"
 
   dependencies:
     name: Python dependency audit

@@ -6,7 +6,7 @@ Open the relevant ticket in docs/handbook/phases/NN/Contract.md and its upstream
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install 'jsonschema>=4.18,<5'
+.venv/bin/python -m pip install -r tools/requirements.txt
 .venv/bin/python docs/handbook/contracts/check.py
 git diff --check
 ```

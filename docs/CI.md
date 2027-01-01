@@ -1,9 +1,28 @@
 # Nebble checks
 
-Pull requests run the Python catalog examples, tracked Markdown link checks, a private-path check, Gitleaks, a Python dependency audit and CodeQL for Python. Pushes to main and the Monday schedule repeat all checks. CodeQL alerts appear in GitHub code scanning. A successful analysis does not mean that there are no alerts.
+## Automated checks
 
-- Run `python -m pip install -r tools/requirements.txt`, `python docs/handbook/contracts/check.py` and `python tools/check_docs.py` locally. Stage new targets before checking links.
-- pip-audit checks the full resolved Python tool dependency set for known vulnerabilities. It runs independently of the GitHub dependency graph. Dependabot checks pinned Actions and the Python requirements weekly once merged. Review the Gitleaks CLI version separately.
-- Keep workflows on pull_request with read-only contents. Only CodeQL needs security event uploads. No project secrets or model API keys are required.
-- For AI review, use [Codex review settings](https://chatgpt.com/settings/code-review) to enable automatic reviews for Nebble. The workflow does not trigger a second model or spend a separate API key.
-- Once verified, the owner can require passing checks on main. Do not require a job that skips the relevant event. Add TypeScript build, lint, tests, browser smoke tests and JS/TS CodeQL with the application shell.
+[ci.yml](../.github/workflows/ci.yml) runs on pull requests, pushes to main, a Monday schedule and manual dispatch. It reads repository contents and uses the built-in GitHub token. Only the CodeQL job requests permission to upload security events. This workflow needs no repository secrets and calls no AI reviewer.
+
+- The catalog checker validates examples and simulated grants. The documentation checker parses tracked Markdown links and images, including reference links, and checks local files, directories and Markdown headings. Code examples are skipped. Heading IDs approximate GitHub's rules. HTML anchors, undefined reference labels, external URLs and fragments on directories or non-Markdown files are outside the check.
+- Tracked evidence and master directories, the full handbook archive, signing files and environment files fail the path check even if force-added. Keep only placeholders in .env.example.
+- Gitleaks scans history reachable from HEAD. Inline gitleaks:allow comments cannot suppress findings. When updating the CLI, verify the Linux x64 archive and update the version and SHA-256 together in a reviewed change.
+- pip-audit checks installed direct and transitive Python tool dependencies. Dependabot checks Actions and Python requirements weekly. CodeQL uploads Python analysis to GitHub code scanning. Inspect alerts separately from workflow status.
+
+## AI reviewers
+
+- **Codex** uses [account and repository review settings](https://chatgpt.com/settings/code-review) and the [project review rules](../AGENTS.md#code-review-rules).
+- **Claude** runs separately through claude-review.yml introduced by [PR #3](https://github.com/TylerGRClark/Nebble/pull/3). It uses the repository secret `CLAUDE_CODE_OAUTH_TOKEN` and `pull-requests: write` to post reviews. The proposed workflow skips drafts, forks and Dependabot. It reviews the full PR initially and normally reviews only changes since its last successful review on subsequent pushes.
+
+## Local verification
+
+Stage new link targets first. Run these commands from the repository root in a Python virtual environment.
+
+```sh
+python -m pip install -r tools/requirements.txt
+python docs/handbook/contracts/check.py
+python -m unittest discover -s tools
+python tools/check_docs.py
+```
+
+Add TypeScript build, lint, tests, browser smoke tests and JS/TS CodeQL with the application shell.
