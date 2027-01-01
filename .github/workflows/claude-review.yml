@@ -48,6 +48,8 @@ jobs:
           last=$(sed -n 's/.*<!-- claude-reviewed: \([0-9a-f]\{40\}\) -->.*/\1/p' "$RUNNER_TEMP/comments" | tail -n 1)
 
           mkdir -p .review
+          # Generated files cost tokens and have nothing to review.
+          SKIP=':(exclude)pnpm-lock.yaml'
           # What the branch would hold if nothing but main had been merged into
           # it since the last review. Diffing from there leaves out main's work.
           from=""
@@ -57,11 +59,11 @@ jobs:
 
           if [ -n "$from" ]; then
             kind="only the changes pushed since the last review"
-            git diff "$from" "$HEAD" > .review/changes.diff
+            git diff "$from" "$HEAD" -- . "$SKIP" > .review/changes.diff
           else
             # First review, rewritten history, or a merge conflict.
             kind="the whole pull request"
-            git diff "$BASE...$HEAD" > .review/changes.diff
+            git diff "$BASE...$HEAD" -- . "$SKIP" > .review/changes.diff
           fi
 
           echo "kind=$kind" >> "$GITHUB_OUTPUT"

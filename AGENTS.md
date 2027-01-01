@@ -5,13 +5,17 @@ Open the relevant ticket in docs/handbook/phases/NN/Contract.md and its upstream
 ## Checks from the repository root
 
 ```sh
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm test
+pnpm test:e2e
 python3 -m venv .venv
 .venv/bin/python -m pip install -r tools/requirements.txt
 .venv/bin/python docs/handbook/contracts/check.py
 git diff --check
 ```
 
-There is no app build yet. Update these commands when the shell lands. Include a failure case for changed behavior. Report the checks you ran, missing checks and any unresolved decisions.
+App setup is described in docs/BUILD.md. Include a failure case for changed behavior. Report the checks you ran, missing checks and any unresolved decisions.
 
 ## Boundaries
 
