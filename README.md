@@ -19,7 +19,7 @@ From the repository root on Linux, run the following commands with Python 3 inst
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install 'jsonschema>=4.18,<5'
+.venv/bin/python -m pip install -r tools/requirements.txt
 .venv/bin/python docs/handbook/contracts/check.py
 ```
 
@@ -32,3 +32,5 @@ Keep signing keys, raw media, private research archives and completed tester log
 See the [phase results](docs/results/README.md) for sanitized handoffs. Historical excerpts are included with the phase contracts. Full research archives and raw tester records remain separate.
 
 No open-source license has been selected for Nebble. Third-party materials retain their own terms.
+
+See [CI and review coverage](docs/CI.md) for automated checks and their limits.
