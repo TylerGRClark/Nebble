@@ -50,9 +50,13 @@ jobs:
           mkdir -p .review
           if [ -n "$last" ] && git merge-base --is-ancestor "$last" "$HEAD" 2>/dev/null; then
             kind="only the changes pushed since the last review"
-            # Limit to files the pull request itself touches, so that merging
-            # main into the branch does not get main's work reviewed again.
-            git diff -z --name-only --no-renames "$BASE...$HEAD" > "$RUNNER_TEMP/files"
+            # Limit to files the pull request touches now or touched at the last
+            # review (so a reverted file still counts). This keeps work merged
+            # in from main from being reviewed again.
+            {
+              git diff -z --name-only --no-renames "$BASE...$HEAD"
+              git diff -z --name-only --no-renames "$BASE...$last"
+            } | sort -zu > "$RUNNER_TEMP/files"
             if [ -s "$RUNNER_TEMP/files" ]; then
               xargs -0 git --literal-pathspecs diff "$last" "$HEAD" -- < "$RUNNER_TEMP/files" > .review/changes.diff
             else
