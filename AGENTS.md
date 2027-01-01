@@ -21,3 +21,7 @@ There is no app build yet. Update these commands when the shell lands. Include a
 - Use stable scene IDs for favorites. Keep billing, accounts and sensors outside the pilot.
 - Follow the handbook handoff procedure. Never infer headset results from desktop tests, or claim a run that did not happen. Record Quest 2 and Quest 3 separately.
 - Keep raw logs, tester details, rights evidence, source masters and signing material outside version control. Check the staged diff before publishing.
+
+## Review guidelines
+
+Run `python tools/check_docs.py` from the repo root with the intended files tracked. Review functional regressions, access decisions, raw evidence exposure, workflow permissions and media resource cleanup. Flag claims about headset results without physical evidence. Treat research as historical context and prioritize actionable defects in the diff.

@@ -32,3 +32,5 @@ Keep signing keys, raw media, private research archives and completed tester log
 See the [phase results](docs/results/README.md) for sanitized handoffs. Historical excerpts are included with the phase contracts. Full research archives and raw tester records remain separate.
 
 No open-source license has been selected for Nebble. Third-party materials retain their own terms.
+
+See [CI and review coverage](docs/CI.md) for automated checks and their limits.
