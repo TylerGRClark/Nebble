@@ -38,7 +38,7 @@ Keep source masters and evidence outside the public bundle. For the pilot, prefe
 
 ## 02.3 · Quality and throughput
 
-Use a 1–5 rubric with presence 25%, visual clarity 25%, composition 15%, sustained comfort 15%, stitching 10% and matching sound 10%. Multiply each score by its weight and sum. Use 4/5 as the initial shortlist target. Any bad seam, visibly tilted horizon, uncomfortable scale or unresolved rights overrides the score. Save rejected reasons. A high score can never grant commercial rights.
+Apply the [shared scene rubric](../../README.md#scene-rubric) and retain the score and rejection reason.
 
 For the first loop aim at 60–90 seconds of stereo ambience, 48 kHz, a 2–5 second equal-power splice and an initial target around −20 LUFS integrated. Retain a full-length master. Verify the actual encoded file in the browser. Avoid repeatedly layering birds, waves and wind at equal intensity.
 
@@ -46,7 +46,7 @@ For the first loop aim at 60–90 seconds of stereo ambience, 48 kHz, a 2–5 se
 
 Hand off two approved scene records with 4K and 8K matched images, separate audio rights, previews, build recipes and an evidence index. Include one deliberately broken fixture in tests only. Send media to 03 and 04, and track acceptance rate for 07.
 
-Save results in `evidence/02/` with ticket ID, build or content revision, steps, observed result, pass/fail/unverified, limitations and the next decision. The implementer owns code and automated checks. Tyler owns product choices, physical acceptance and external releases. Use actual hardware for device claims. A missing device leaves its own result open.
+Follow the [phase handoff](../../README.md#phase-handoff) and update the [phase 02 results](../../../results/02.md).
 
 ## Research on demand
 

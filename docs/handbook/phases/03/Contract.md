@@ -18,7 +18,7 @@ Start with strict TypeScript, Vite, Three.js, WebXR and Web Audio in one reposit
 
 | Target | Role | Required evidence |
 |---|---|---|
-| Quest 2 | Available development device and lower performance baseline | Full session, fallback and recovery results on its actual browser |
+| Quest 2 | Available development device and lower performance baseline | Renderer, fallback and recovery results on its actual browser |
 | Quest 3 | Co-primary target and visual-quality reference | Same build and masters, physical clarity comparison and captured timing before the renderer choice is final |
 | Quest 3S | Additional coverage if available | Separate record. Its results cannot stand in for Quest 3 optics. |
 
@@ -40,29 +40,31 @@ Measure source compression separately from compositor storage. A compressed sour
 
 Use the simplest passing path when both look equally good. Permit different quality settings per device. Keep 4K fallback even if 8K wins. If neither path passes, isolate scene quality, render scale and upload stalls before comparing a native implementation. Defer 12K, tiling and cubemaps unless a visible defect warrants them.
 
-### Acceptance protocol
+### Renderer acceptance
 
-Run the release candidate on both headsets. Record cold and cached results separately. Targets below are initial engineering budgets. Report unavailable measurements as unknown.
+Use local, preloaded images and a silent prototype. Phase 06 owns cached startup, audio, network loss, storage recovery and the 60-minute release soak.
 
-| Check | Method | Proposed pass |
+| Check | Procedure | Proposed pass |
 |---|---|---|
-| Steady viewing | After one warm-up minute, sample five minutes including slow turns. Repeat near end of soak. | At least 72 Hz selected. Fewer than 1% missed display intervals where measurable. At 72 Hz the interval is 13.89 ms. |
-| Startup | Five cached launches from navigation to actionable setup. Measure user wait for permission separately. | Median under 5 seconds. Report worst run too. |
-| Scene swap | Alternate scenes 100 times after warm-up. Measure request to stable image. Inspect counters every ten swaps. | Cached p95 under 2 seconds, no unhandled errors, no growing live texture or audio-node counts, no perceptible audio gap. |
-| Long use | Run 60 minutes untimed with a stationary test setup, no prolonged exercise required. Compare first and last five-minute samples. | No crash, accumulating stutter, thermal warning or audio drift. Investigate worsening timing before acceptance. |
-| Faults | Lose network, fail next fetch, reject a texture upload, corrupt a cached file and interrupt XR separately. | Keep the current scene when possible. Otherwise return to usable setup with recovery instructions. |
+| Clarity | Run the matched comparisons above on both scenes and record rankings before revealing labels. | Correct orientation, level horizon, no objectionable seam or shimmer. Prefer the simpler path on ties. |
+| Frame pacing | Warm up for one minute and sample five minutes with slow head turns. Record refresh, eye-buffer dimensions and measurement source. | Select at least 72 Hz. Target fewer than 1% missed display intervals where measurable. |
+| Swaps | Alternate two preloaded scenes 100 times. Record time to stable image and live resources every ten swaps. | p95 below two seconds, no unhandled errors or sustained growth in live textures. |
 
-Use headset performance tools when available. Browser XR callback intervals are a proxy for pacing, not proof of compositor delivery or GPU time. Record the measurement method. Missing compositor data leaves that metric unverified. For each run export build ID, actual model, OS, browser, launch route, scene revision, render path, format, dimensions, refresh, sample duration, p50/p95 times, missed intervals, resource counts, errors and user comments. Omit device serials and head poses.
+Report XR callback timing as a proxy. Leave compositor timing unverified unless measured directly.
+
+### Hosting check before device trials
+
+Measure the final encoded file. [Cloudflare Pages](https://developers.cloudflare.com/pages/platform/limits/) limits a single asset to 25 MiB. Move oversized variants to R2 or another controlled HTTPS origin and verify CORS and checksum access from the shell before comparing renderers. Transfer size and decoded GPU memory are separate measurements.
 
 ## 03.2 · Resource ownership
 
 ### A scene change must be reversible
 
-1. Keep the current scene and sound active. Fetch or retrieve the next image and audio, verify bytes and checksum, and confirm format support. Cancel superseded requests.
+1. Keep the current scene visible. Retrieve the next image, verify bytes and checksum, and confirm format support. Cancel superseded requests.
 2. Stage the next image using the measured memory budget. If two decoded images are unsafe, retain the prior encoded bytes for recovery and use a single display layer. Briefly dim only when the new data is local. Avoid an indefinite black screen.
-3. After successful upload and first visible frame, change audio smoothly and release obsolete resources. On failure, retain or reconstruct the prior scene. If recovery fails, return to readable setup with Retry and Exit. Skip transitions entirely during ordinary fixed-scene use.
+3. After successful upload and first visible frame, release obsolete resources. On failure, retain or reconstruct the prior scene. If recovery fails, return to readable setup with Retry and Exit. Skip transitions entirely during ordinary fixed-scene use.
 
-Test a slow next fetch, cancellation during decode, a late completion after exit, a failed upload, interrupted visibility and a lost graphics context. Invalidate obsolete requests with a monotonically increasing generation ID. Release an orphaned decoded bitmap or texture even if its result is ignored. A browser restore must reload a known scene or return to selection. Never auto-rotate the world to hide a stall.
+Simulate delayed image preparation, cancellation during decode, a late completion after exit, a failed upload, interrupted visibility and a lost graphics context. Invalidate obsolete requests with a monotonically increasing generation ID. Release an orphaned decoded bitmap or texture even if its result is ignored. A browser restore must reload a known scene or return to selection. Never auto-rotate the world to hide a stall.
 
 ## 03.3 · Decision rule
 
@@ -72,7 +74,7 @@ Choose a layer when visibly better and stable. Prefer the sphere on a tie. Permi
 
 Deliver the selected path per headset, raw results, fallback tests and disposal counts. Mark the renderer provisional while Quest 3 is missing. If the best path still fails, isolate source, scale and upload cost before a bounded native comparison. 05 can proceed on the available device.
 
-Save results in `evidence/03/` with ticket ID, build or content revision, steps, observed result, pass/fail/unverified, limitations and the next decision. The implementer owns code and automated checks. Tyler owns product choices, physical acceptance and external releases. Use actual hardware for device claims. A missing device leaves its own result open.
+Follow the [phase handoff](../../README.md#phase-handoff) and update the [phase 03 results](../../../results/03.md).
 
 ## Research on demand
 

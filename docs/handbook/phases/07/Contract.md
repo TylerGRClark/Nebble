@@ -1,12 +1,14 @@
 # 07 · Build a catalog people want to revisit
 
-**Nebble v0.3 · 8–16 h first batch, then measure per scene · Entry condition: 02 pipeline and a working preview. Begin screening during development.**
+**Nebble v0.3 · 8–16 h screening budget. Re-estimate production after two scenes. · Entry condition: 02 pipeline and a working preview. Begin screening during development.**
 
 Offer meaningful choice without padding the library with near-duplicates. The first pair tests the player. The collection is a separate product deliverable.
 
 This phase serves a quiet, fixed-view nature experience for seated rest or stationary cycling. Quest 2 is the first test device. Quest 3 is a primary quality target. The pilot includes all its content. Keep paid offers, account collection and sensor input out of the base experience.
 
 ## 07.1 · Curate an initial collection
+
+Record hands-on production hours separately from screening for each of the first two approved scenes. Then multiply the measured average by the remaining slots and revise the target. At 3–6 hours per scene, ten more would take 30–60 hours before any batch efficiencies.
 
 Proposed personal target: 12 strong places across four settings. Accept fewer while sourcing better candidates. Treat the names below as briefs, not claims of available assets.
 
@@ -17,7 +19,7 @@ Proposed personal target: 12 strong places across four settings. Accept fewer wh
 | High ground | Valley at dawn, alpine overlook, rolling foothills | Cliff-edge discomfort, synthetic color, no midground detail |
 | Open country | Meadow, heath, desert plain | Featureless horizon, conspicuous tripod, harsh sky banding |
 
-Screen up to 50 candidates in batches of ten. Limit the first pass to a few minutes per preview, then inspect finalists at full resolution. Use 25% presence, 25% clarity, 15% composition, 15% sustained comfort, 10% stitching and 10% matching audio. Score 1–5 and aim for 4 weighted. Rights, glaring artifacts and discomfort independently disqualify. Keep one strong candidate over three that feel equivalent.
+Screen up to 50 candidates in batches of ten. Limit the first pass to a few minutes per preview, then inspect finalists at full resolution. Use the [shared scene rubric](../../README.md#scene-rubric). Keep one strong candidate over three that feel equivalent.
 
 For each approved scene retain stable ID, heading, tags, thumbnail, verified 4K fallback, chosen high-quality variant, matching loop, evidence and credits. Check 360° seams, both poles, the selected initial view, audio loop, download size and immediate return from favorites. Verify every asset is licensed for its actual delivery route. Have a second person try selecting a place from the title and thumbnail alone.
 
@@ -37,7 +39,7 @@ Estimate monthly delivery as users × sessions per user × newly fetched scenes 
 
 Deliver a catalog with honest count, coverage gaps, cleanup costs and independent rights records. Give 08 a shortlist of included scenes and optional future pack themes. No arbitrary scene count establishes Store readiness.
 
-Save results in `evidence/07/` with ticket ID, build or content revision, steps, observed result, pass/fail/unverified, limitations and the next decision. The implementer owns code and automated checks. Tyler owns product choices, physical acceptance and external releases. Use actual hardware for device claims. A missing device leaves its own result open.
+Follow the [phase handoff](../../README.md#phase-handoff) and update the [phase 07 results](../../../results/07.md).
 
 ## Research on demand
 

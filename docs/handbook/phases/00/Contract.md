@@ -15,7 +15,7 @@ Timebox the first content search to three hours. Start with the **8K Tonemapped 
 | Candidate | What to listen for | What could disqualify it |
 |---|---|---|
 | [Forest Slope](https://polyhaven.com/a/forest_slope) | Soft wind through trees, few distinct repeating calls | Sloping terrain feels like a tilted seat, nearby trunks look flat, blurred leaves |
-| [Blouberg Sunrise 2](https://polyhaven.com/a/blouberg_sunrise_2) | Gentle, distant surf with no sharp peaks | Frozen waves, doubled waterline, overly bright horizon |
+| [Blouberg Sunrise 2](https://polyhaven.com/a/blouberg_sunrise_2) | Gentle, distant surf with no sharp peaks | Inspect the full turn for buildings and frozen waves. Compare softness against a tone-mapped HDR master before blaming the headset or rejecting the scene. |
 | [Kiara 1 Dawn](https://polyhaven.com/a/kiara_1_dawn) | Light open-air wind | Use as a reserve if water or dense foliage is distracting |
 
 Use an existing 360° photo viewer that accepts local spherical images, such as [immerGallery](https://immervr.com/) if available. Check the installed version and any purchase requirement first. Select mono 360° projection, hide overlays, turn off auto-advance and inspect the entire sphere. If the viewer forces a carousel, downscales aggressively or cannot open the file, log that limitation. A one-photo browser test is the fallback.
@@ -47,7 +47,7 @@ Record the exact asset URL, creator, date, rights evidence, viewer version, file
 
 Send a ranked pair, a substitute, the list of defects and the easiest improvement over a generic viewer to 02. Start 01 in parallel. Scene candidates stay private until 02 clears them.
 
-Save results in `evidence/00/` with ticket ID, build or content revision, steps, observed result, pass/fail/unverified, limitations and the next decision. The implementer owns code and automated checks. Tyler owns product choices, physical acceptance and external releases. Use actual hardware for device claims. A missing device leaves its own result open.
+Follow the [phase handoff](../../README.md#phase-handoff) and update the [phase 00 results](../../../results/00.md).
 
 ## Research on demand
 

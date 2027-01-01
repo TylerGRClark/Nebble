@@ -48,7 +48,7 @@ Compare the number of actions and time from launch to quiet immersion against th
 
 Deliver one intentional Quick Start action from returning setup, timer test results, interruption traces and a list of any unwanted prompts. 06 can start download work independently once the scene bundle is settled. Send usage feedback to 07.
 
-Save results in `evidence/05/` with ticket ID, build or content revision, steps, observed result, pass/fail/unverified, limitations and the next decision. The implementer owns code and automated checks. Tyler owns product choices, physical acceptance and external releases. Use actual hardware for device claims. A missing device leaves its own result open.
+Follow the [phase handoff](../../README.md#phase-handoff) and update the [phase 05 results](../../../results/05.md).
 
 ## Research on demand
 

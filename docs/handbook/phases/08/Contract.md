@@ -52,7 +52,7 @@ Record the build, distribution channel and device list. Verify an approved right
 
 Return a device-by-channel matrix, commercial route decision, outstanding policy questions and dated supporting links. Mark billing untested until a real sandbox purchase and restore pass. Keep the hosted personal route independent.
 
-Save results in `evidence/08/` with ticket ID, build or content revision, steps, observed result, pass/fail/unverified, limitations and the next decision. The implementer owns code and automated checks. Tyler owns product choices, physical acceptance and external releases. Use actual hardware for device claims. A missing device leaves its own result open.
+Follow the [phase handoff](../../README.md#phase-handoff) and update the [phase 08 results](../../../results/08.md).
 
 ## Research on demand
 

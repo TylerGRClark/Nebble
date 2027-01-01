@@ -21,7 +21,7 @@ Each phase specifies what to build, how to tell whether it works, what to preser
 | [04 · Environmental sound and mixing](phases/04/Contract.md) | 01 shell and one source-approved sound bed from 02 | 5–9 h |
 | [05 · Quick Start and session behavior](phases/05/Contract.md) | 03 working viewer, 04 audio or explicit silent mode | 8–14 h |
 | [06 · Offline access, deployment and reliability](phases/06/Contract.md) | 01 shell, 02 media revisions, 03–05 for integrated sign-off | 9–16 h plus physical tests |
-| [07 · Build a catalog people want to revisit](phases/07/Contract.md) | 02 pipeline and a working preview. Begin screening during development. | 8–16 h first batch, then measure per scene |
+| [07 · Build a catalog people want to revisit](phases/07/Contract.md) | 02 pipeline and a working preview. Begin screening during development. | 8–16 h screening budget. Re-estimate production after two scenes. |
 | [08 · Store distribution and commercial readiness](phases/08/Contract.md) | Review access design with 01. Package after an HTTPS build. Activate sales only by owner decision. | 6–12 h packaging, sales work estimated separately |
 | [09 · Optional motion, sensors and native alternatives](phases/09/Contract.md) | A specific request for motion, telemetry or a failed required platform feature | One-day diagnostic timebox per question, no current commitment |
 
@@ -51,3 +51,13 @@ Each phase specifies what to build, how to tell whether it works, what to preser
 ## Handoff for the first implementation task
 
 Open phase 01, ticket 01.1. Create the minimal reproducible shell with the agreed module boundaries. Use the synthetic catalog for fixtures. Keep billing off. Report changed files, checks run, unresolved device tests and the next ticket. Do not load all research files or start future phases automatically.
+
+## Phase handoff
+
+Keep raw logs in ignored `evidence/NN/` and back them up privately. Commit a short entry in [docs/results/NN.md](../results/README.md) for each decision, including failed or incomplete tests. Identify the ticket, revision, steps, measured outcome, limitations and next action. Remove personal details, serial numbers, access tokens, private URLs and raw tracking data. Verify the staged diff.
+
+The implementer owns code and automated checks. Tyler owns product decisions, physical acceptance and external releases. Report physical Quest 2 and Quest 3 results separately with OS, browser, launch route and measurement method. Missing evidence stays unverified.
+
+## Scene rubric
+
+Use a 1–5 rubric with presence 25%, visual clarity 25%, composition 15%, sustained comfort 15%, stitching 10% and matching sound 10%. Multiply each score by its weight and sum. Use 4/5 as the initial shortlist target. Any bad seam, visibly tilted horizon, uncomfortable scale or unresolved rights overrides the score. Save rejected reasons. A high score can never grant commercial rights.

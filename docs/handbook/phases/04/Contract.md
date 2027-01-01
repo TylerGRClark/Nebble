@@ -34,7 +34,7 @@ Use FFmpeg to inspect channels and rate, remove clicks and trim. Keep the lossle
 
 Give 05 a tested start, suspend, resume, transition and dispose interface. Give 02 validated encodes, measured loudness, duration, splice settings and codec notes. Record actual memory estimates and loop observations for each device.
 
-Save results in `evidence/04/` with ticket ID, build or content revision, steps, observed result, pass/fail/unverified, limitations and the next decision. The implementer owns code and automated checks. Tyler owns product choices, physical acceptance and external releases. Use actual hardware for device claims. A missing device leaves its own result open.
+Follow the [phase handoff](../../README.md#phase-handoff) and update the [phase 04 results](../../../results/04.md).
 
 ## Research on demand
 

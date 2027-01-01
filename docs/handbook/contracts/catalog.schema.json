@@ -46,6 +46,19 @@
               "included",
               "restricted"
             ]
+          },
+          "setting": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
           }
         },
         "required": [
@@ -56,7 +69,9 @@
           "image",
           "audio",
           "thumbnail",
-          "access"
+          "access",
+          "setting",
+          "tags"
         ],
         "additionalProperties": false
       },
@@ -129,7 +144,7 @@
                     },
                     "path": {
                       "type": "string",
-                      "pattern": "^media/[a-z0-9/-]+[.][a-z0-9]+$"
+                      "pattern": "^media/(?:[a-z0-9-]+/)*[a-z0-9-]+[.][a-z0-9]+$"
                     },
                     "bytes": {
                       "type": "integer",
@@ -152,6 +167,13 @@
                     "height": {
                       "type": "integer",
                       "minimum": 1
+                    },
+                    "encoding": {
+                      "enum": [
+                        "webp",
+                        "uastc",
+                        "astc"
+                      ]
                     }
                   },
                   "required": [
@@ -161,12 +183,50 @@
                     "sha256",
                     "mime",
                     "width",
-                    "height"
+                    "height",
+                    "encoding"
                   ],
-                  "additionalProperties": false
+                  "additionalProperties": false,
+                  "if": {
+                    "properties": {
+                      "mime": {
+                        "const": "image/webp"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "encoding": {
+                        "const": "webp"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "encoding": {
+                        "enum": [
+                          "uastc",
+                          "astc"
+                        ]
+                      }
+                    }
+                  }
                 },
                 "uniqueItems": true,
-                "minItems": 1
+                "minItems": 1,
+                "contains": {
+                  "properties": {
+                    "mime": {
+                      "const": "image/webp"
+                    },
+                    "width": {
+                      "const": 4096
+                    },
+                    "height": {
+                      "const": 2048
+                    }
+                  }
+                }
               }
             },
             "required": [
@@ -212,7 +272,7 @@
                     },
                     "path": {
                       "type": "string",
-                      "pattern": "^media/[a-z0-9/-]+[.][a-z0-9]+$"
+                      "pattern": "^media/(?:[a-z0-9-]+/)*[a-z0-9-]+[.][a-z0-9]+$"
                     },
                     "bytes": {
                       "type": "integer",
@@ -294,7 +354,7 @@
                     },
                     "path": {
                       "type": "string",
-                      "pattern": "^media/[a-z0-9/-]+[.][a-z0-9]+$"
+                      "pattern": "^media/(?:[a-z0-9-]+/)*[a-z0-9-]+[.][a-z0-9]+$"
                     },
                     "bytes": {
                       "type": "integer",
@@ -342,6 +402,38 @@
       },
       "uniqueItems": true,
       "minItems": 1
+    },
+    "credits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "creator": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "license": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "creator",
+          "license"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [
@@ -349,7 +441,8 @@
     "revision",
     "scenes",
     "packs",
-    "assets"
+    "assets",
+    "credits"
   ],
   "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema"
