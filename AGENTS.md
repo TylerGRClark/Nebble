@@ -22,6 +22,10 @@ There is no app build yet. Update these commands when the shell lands. Include a
 - Follow the handbook handoff procedure. Never infer headset results from desktop tests, or claim a run that did not happen. Record Quest 2 and Quest 3 separately.
 - Keep raw logs, tester details, rights evidence, source masters and signing material outside version control. Check the staged diff before publishing.
 
-## Review guidelines
+## Code Review Rules
 
-Run `python tools/check_docs.py` from the repo root with the intended files tracked. Review functional regressions, access decisions, raw evidence exposure, workflow permissions and media resource cleanup. Flag claims about headset results without physical evidence. Treat research as historical context and prioritize actionable defects in the diff.
+- Prioritize actionable defects in changed lines. Cite a trigger and the expected outcome. Phase contracts override historical research excerpts.
+- Flag changes that let cached files or unknown access types unlock restricted content. Check that catalog updates preserve the last usable revision on failure.
+- Check cancellation and repeated entry for leaked textures, stale callbacks and overlapping audio. Require physical evidence for claims about headset behavior.
+- Flag raw evidence, signing material or private source media in tracked paths. Review workflow changes for excessive token permissions or untrusted code running with secrets.
+- For checker changes, run `python tools/check_docs.py` with new targets tracked and confirm a failing fixture exercises the changed rule.
