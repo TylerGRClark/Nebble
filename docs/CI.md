@@ -2,7 +2,7 @@
 
 ## Automated checks
 
-[ci.yml](../.github/workflows/ci.yml) runs on pull requests, pushes to main, a Monday schedule and manual dispatch. It reads repository contents and uses the built-in GitHub token. Only the CodeQL job requests permission to upload security events. This workflow needs no repository secrets and calls no AI reviewer.
+[ci.yml](../.github/workflows/ci.yml) runs on pull requests, pushes to main, a Monday schedule and manual dispatch. It reads repository contents and uses the built-in GitHub token. Only the CodeQL jobs request permission to upload security events. This workflow needs no repository secrets and calls no AI reviewer.
 
 - The catalog checker validates examples and simulated grants. The documentation checker parses tracked Markdown links and images, including reference links, and checks local files, directories and Markdown headings. Code examples are skipped. Heading IDs approximate GitHub's rules. HTML anchors, undefined reference labels, external URLs and fragments on directories or non-Markdown files are outside the check.
 - Tracked evidence and master directories, the full handbook archive, signing files and environment files fail the path check even if force-added. Keep only placeholders in .env.example.
@@ -25,4 +25,4 @@ python -m unittest discover -s tools
 python tools/check_docs.py
 ```
 
-Add TypeScript build, lint, tests, browser smoke tests and JS/TS CodeQL with the application shell.
+The app job installs from the lockfile, type checks, runs unit tests, builds for production and runs browser tests. A second CodeQL job covers TypeScript. Dependabot also checks the npm packages weekly. There is no linter yet. Claude review leaves `pnpm-lock.yaml` out of its diff.

@@ -1,0 +1,20 @@
+:root {
+  color-scheme: dark;
+  font: 1.25rem/1.5 system-ui, sans-serif;
+  background: #10161c;
+  color: #e8eef2;
+}
+
+main {
+  max-width: 28rem;
+  margin: 15vh auto;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+button {
+  font: inherit;
+  min-width: 12rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+}

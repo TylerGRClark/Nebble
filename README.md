@@ -2,7 +2,7 @@
 
 A quiet place to think in VR. Nebble is a planned WebXR app for Meta Quest 2 and Quest 3 that pairs panoramic nature photography with ambient sound. Choose a view, look around and stay there for a stationary ride or a seated break.
 
-**Status** · Planning and catalog validation. There is no playable build yet.
+**Status** · Early app shell. It can enter VR and shows a plain sky and ground. There are no places or sounds yet. See [building the app](docs/BUILD.md).
 
 ## Getting started
 
