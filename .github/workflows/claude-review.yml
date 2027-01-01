@@ -1,0 +1,124 @@
+name: Claude review
+
+# Reviews a pull request when it opens. Later pushes are reviewed only for what
+# changed since the last successful review, to keep token use low.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Claude review
+    # Forks and Dependabot get no secrets, so they are skipped.
+    if: >-
+      !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      BASE: origin/${{ github.event.pull_request.base.ref }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Work out what still needs review
+        id: scope
+        run: |
+          set -euo pipefail
+          # The bot's own marker comment records the last commit it reviewed.
+          gh api "repos/$REPO/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("Claude has reviewed up to"))) | .body' > "$RUNNER_TEMP/comments"
+          last=$(sed -n 's/.*<!-- claude-reviewed: \([0-9a-f]\{40\}\) -->.*/\1/p' "$RUNNER_TEMP/comments" | tail -n 1)
+
+          mkdir -p .review
+          # What the branch would hold if nothing but main had been merged into
+          # it since the last review. Diffing from there leaves out main's work.
+          from=""
+          if [ -n "$last" ] && git merge-base --is-ancestor "$last" "$HEAD" 2>/dev/null; then
+            from=$(git merge-tree --write-tree "$last" "$(git merge-base "$BASE" "$HEAD")") || from=""
+          fi
+
+          if [ -n "$from" ]; then
+            kind="only the changes pushed since the last review"
+            git diff "$from" "$HEAD" > .review/changes.diff
+          else
+            # First review, rewritten history, or a merge conflict.
+            kind="the whole pull request"
+            git diff "$BASE...$HEAD" > .review/changes.diff
+          fi
+
+          echo "kind=$kind" >> "$GITHUB_OUTPUT"
+          if [ -s .review/changes.diff ]; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Review
+        id: review
+        if: steps.scope.outputs.needed == 'true'
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          classify_inline_comments: "false"
+          prompt: |
+            Review pull request #${{ env.PR }} in ${{ env.REPO }}.
+
+            The file .review/changes.diff holds ${{ steps.scope.outputs.kind }}.
+            Review that diff only. Open other files only when needed to judge a
+            changed line. Do not review unchanged code.
+
+            Report real problems: bugs, security issues, and broken project rules.
+            Skip style preferences and praise. Post each problem as an inline
+            comment on its line (confirmed: true). Make your final answer a short
+            summary; it is posted on the pull request for you. If you found
+            nothing, say so in one line.
+          claude_args: |
+            --model claude-sonnet-5-6
+            --effort medium
+            --max-turns 30
+            --disallowedTools "Task,Agent,Bash,Read(./.git/**)"
+            --allowedTools "mcp__github_inline_comment__create_inline_comment"
+
+      # Posted here, not by Claude, so that text planted in a diff cannot make
+      # the model run comment commands.
+      - name: Post the summary
+        if: steps.scope.outputs.needed == 'true'
+        env:
+          LOG: ${{ steps.review.outputs.execution_file }}
+        run: |
+          set -euo pipefail
+          jq -er '[.[] | select(.type == "result")] | last | .result' "$LOG" |
+            sed 's/<!--/\&lt;!--/g' > "$RUNNER_TEMP/summary.md"
+          gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/summary.md"
+
+      - name: Record what was reviewed
+        if: steps.scope.outputs.needed == 'true'
+        run: |
+          set -euo pipefail
+          body="Claude has reviewed up to ${HEAD:0:7}. <!-- claude-reviewed: $HEAD -->"
+          id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("Claude has reviewed up to"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -f body="$body" > /dev/null
+          else
+            gh api -X POST "repos/$REPO/issues/$PR/comments" -f body="$body" > /dev/null
+          fi
