@@ -1,0 +1,5 @@
+# Dependencies allowed to run install scripts. Both belong to Wrangler, which
+# publishes the site: each fetches its program for the current machine.
+allowBuilds:
+  esbuild: true
+  workerd: true

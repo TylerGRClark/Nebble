@@ -1,0 +1,8 @@
+// Publishes the built app to Cloudflare as static files. `name` must match the
+// Worker name in the Cloudflare dashboard.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "nebble",
+  "compatibility_date": "2027-01-01",
+  "assets": { "directory": "./dist" }
+}
