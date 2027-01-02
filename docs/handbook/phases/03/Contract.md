@@ -54,7 +54,7 @@ Report XR callback timing as a proxy. Leave compositor timing unverified unless 
 
 ### Hosting check before device trials
 
-Measure the final encoded file. [Cloudflare Pages](https://developers.cloudflare.com/pages/platform/limits/) limits a single asset to 25 MiB. Move oversized variants to R2 or another controlled HTTPS origin and verify CORS and checksum access from the shell before comparing renderers. Transfer size and decoded GPU memory are separate measurements.
+Measure the final encoded file. [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/platform/limits/#static-assets) limit a single asset to 25 MiB. Move oversized variants to R2 or another controlled HTTPS origin and verify CORS and checksum access from the shell before comparing renderers. Transfer size and decoded GPU memory are separate measurements.
 
 ## 03.2 · Resource ownership
 

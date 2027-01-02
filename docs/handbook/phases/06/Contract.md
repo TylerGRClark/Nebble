@@ -33,7 +33,7 @@ Treat offline availability and commercial access as separate decisions. Never le
 
 ## 06.2 · Deploy predictably
 
-Use Cloudflare Pages for the shell and add R2 for large variants as needed. Preserve a controlled HTTPS origin. Keep development and production caches distinct. Use content-versioned paths and long immutable caching only for immutable public files. Revalidate catalog, HTML and worker scripts. Publish media, check checksums from the intended origin, then switch the catalog. Activate service worker updates between sessions.
+Use Cloudflare Workers static assets for the shell and add R2 for large variants as needed. Preserve a controlled HTTPS origin. Keep development and production caches distinct. Use content-versioned paths and long immutable caching only for immutable public files. Revalidate catalog, HTML and worker scripts. Publish media, check checksums from the intended origin, then switch the catalog. Activate service worker updates between sessions.
 
 Keep media origins explicit. Check CORS for cross-origin requests and verify fetches are readable for integrity checks. Restrict scripts, connections, workers and media to required origins. Test WebAssembly decoder behavior before tightening CSP. Keep provider secrets and signing material outside client bundles. Log diagnostics locally only with manual export.
 

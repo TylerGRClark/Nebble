@@ -24,7 +24,7 @@ Use a single package with pnpm and a committed lockfile. Keep implementation res
 
 Each change should identify its ticket, include a failure case and report exactly which tests ran. On pull requests, run frozen dependency install, type checking, unit tests, catalog validation, production build and Playwright tests for setup and offline recovery. A desktop pass cannot close physical XR tests. Keep signing keys and host credentials out of the repository and browser. Use read-only public media access and project-controlled source URLs. Collect no remote session telemetry.
 
-Deploy the shell to Cloudflare Pages if a hosted build is needed. Add R2 only when media size or update frequency warrants it. Keep a prior compatible shell and catalog revision. For a regression, restore both, verify cache migration and smoke-test a saved scene before resuming rollout.
+Host the shell as Cloudflare Workers static assets, which Cloudflare now recommends over Pages for new sites. Add R2 only when media size or update frequency warrants it. Keep a prior compatible shell and catalog revision. For a regression, restore both, verify cache migration and smoke-test a saved scene before resuming rollout.
 
 ## 01.2 · Define ownership before code spreads
 
