@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "scenes": [
+    {
+      "id": "forest-slope",
+      "title": "Forest slope",
+      "projection": "mono-equirect",
+      "yawDeg": 0,
+      "image": "forest-slope-image",
+      "audio": "forest-slope-audio",
+      "thumbnail": "forest-slope-thumb",
+      "access": "included",
+      "setting": "woodland",
+      "tags": [
+        "forest",
+        "quiet"
+      ]
+    },
+    {
+      "id": "blouberg-sunrise",
+      "title": "Beach at sunrise",
+      "projection": "mono-equirect",
+      "yawDeg": 0,
+      "image": "blouberg-sunrise-image",
+      "audio": "blouberg-sunrise-audio",
+      "thumbnail": "blouberg-sunrise-thumb",
+      "access": "included",
+      "setting": "coast",
+      "tags": [
+        "beach",
+        "waves"
+      ]
+    },
+    {
+      "id": "kiara-dawn",
+      "title": "Dawn over the valley",
+      "projection": "mono-equirect",
+      "yawDeg": 50,
+      "image": "kiara-dawn-image",
+      "audio": "kiara-dawn-audio",
+      "thumbnail": "kiara-dawn-thumb",
+      "access": "included",
+      "setting": "mountain",
+      "tags": [
+        "dawn",
+        "open"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "id": "starter",
+      "sceneIds": [
+        "forest-slope",
+        "blouberg-sunrise",
+        "kiara-dawn"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "forest-slope-image",
+      "revision": 1,
+      "role": "image",
+      "sourceIds": [
+        "photo-forest-slope"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "path": "media/v1/forest-slope/standard.webp",
+          "bytes": 3152470,
+          "sha256": "08e7916781ff59d8dd9568cb15419a683a36fa971ac6c7328e04e1e038324454",
+          "mime": "image/webp",
+          "width": 4096,
+          "height": 2048,
+          "encoding": "webp"
+        },
+        {
+          "id": "high",
+          "path": "media/v1/forest-slope/high.webp",
+          "bytes": 13101280,
+          "sha256": "f04357b7fa7f923adb7c2e7d2e6d573c7ab770f5eef06443041426ce9dead0c7",
+          "mime": "image/webp",
+          "width": 8192,
+          "height": 4096,
+          "encoding": "webp"
+        }
+      ]
+    },
+    {
+      "id": "forest-slope-audio",
+      "revision": 1,
+      "role": "audio",
+      "sourceIds": [
+        "sound-forest-breeze"
+      ],
+      "variants": [
+        {
+          "id": "loop",
+          "path": "media/v1/forest-slope/loop.ogg",
+          "bytes": 816178,
+          "sha256": "7af87a5e20d83ad99632f3d43ee2ce7a08c511d992fdfd7ebf0ea1830cfe850a",
+          "mime": "audio/ogg",
+          "durationSeconds": 75
+        }
+      ]
+    },
+    {
+      "id": "forest-slope-thumb",
+      "revision": 1,
+      "role": "thumbnail",
+      "sourceIds": [
+        "photo-forest-slope"
+      ],
+      "variants": [
+        {
+          "id": "preview",
+          "path": "media/v1/forest-slope/preview.webp",
+          "bytes": 48524,
+          "sha256": "0b1cb0c37b0574b03d3e3205f14ab2f40e5320ee6ba7e7e8bbb131780608cff4",
+          "mime": "image/webp",
+          "width": 512,
+          "height": 256
+        }
+      ]
+    },
+    {
+      "id": "blouberg-sunrise-image",
+      "revision": 1,
+      "role": "image",
+      "sourceIds": [
+        "photo-blouberg-sunrise-2"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "path": "media/v1/blouberg-sunrise/standard.webp",
+          "bytes": 332178,
+          "sha256": "84b97f370eefb2072f2f71c418a3cb3d3d4f3e3eeba3c15d3f68be090c724095",
+          "mime": "image/webp",
+          "width": 4096,
+          "height": 2048,
+          "encoding": "webp"
+        },
+        {
+          "id": "high",
+          "path": "media/v1/blouberg-sunrise/high.webp",
+          "bytes": 1084560,
+          "sha256": "a20dffdf704da4bcf41016b11497c880eaf0be64bdf536f76d59a5d044bf7ccc",
+          "mime": "image/webp",
+          "width": 8192,
+          "height": 4096,
+          "encoding": "webp"
+        }
+      ]
+    },
+    {
+      "id": "blouberg-sunrise-audio",
+      "revision": 1,
+      "role": "audio",
+      "sourceIds": [
+        "sound-small-waves"
+      ],
+      "variants": [
+        {
+          "id": "loop",
+          "path": "media/v1/blouberg-sunrise/loop.ogg",
+          "bytes": 625883,
+          "sha256": "3e863bd73acc76d2b7a41431396f396df78619835e198fcc0dff773053852151",
+          "mime": "audio/ogg",
+          "durationSeconds": 75
+        }
+      ]
+    },
+    {
+      "id": "blouberg-sunrise-thumb",
+      "revision": 1,
+      "role": "thumbnail",
+      "sourceIds": [
+        "photo-blouberg-sunrise-2"
+      ],
+      "variants": [
+        {
+          "id": "preview",
+          "path": "media/v1/blouberg-sunrise/preview.webp",
+          "bytes": 6634,
+          "sha256": "59b164bd5e2fc5beb80e14a93378379149ead1e9c6c6b5422a39d5d23ca7faf8",
+          "mime": "image/webp",
+          "width": 512,
+          "height": 256
+        }
+      ]
+    },
+    {
+      "id": "kiara-dawn-image",
+      "revision": 1,
+      "role": "image",
+      "sourceIds": [
+        "photo-kiara-1-dawn"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "path": "media/v1/kiara-dawn/standard.webp",
+          "bytes": 1039546,
+          "sha256": "9a4e6025b1439ff4012ea5cec9514d7ec1d12418eb37203fcae94a0eee3ef554",
+          "mime": "image/webp",
+          "width": 4096,
+          "height": 2048,
+          "encoding": "webp"
+        },
+        {
+          "id": "high",
+          "path": "media/v1/kiara-dawn/high.webp",
+          "bytes": 3033544,
+          "sha256": "6d68716f4d7a407143a80ea26e2d4eaae56ad4827765602254bb0a24b0b47c5e",
+          "mime": "image/webp",
+          "width": 8192,
+          "height": 4096,
+          "encoding": "webp"
+        }
+      ]
+    },
+    {
+      "id": "kiara-dawn-audio",
+      "revision": 1,
+      "role": "audio",
+      "sourceIds": [
+        "sound-grass-wind"
+      ],
+      "variants": [
+        {
+          "id": "loop",
+          "path": "media/v1/kiara-dawn/loop.ogg",
+          "bytes": 795877,
+          "sha256": "e83e2a9cf83d7f87c7d3d8089cbb4b3943557f3c3009ce1b8199cec489f537c5",
+          "mime": "audio/ogg",
+          "durationSeconds": 75
+        }
+      ]
+    },
+    {
+      "id": "kiara-dawn-thumb",
+      "revision": 1,
+      "role": "thumbnail",
+      "sourceIds": [
+        "photo-kiara-1-dawn"
+      ],
+      "variants": [
+        {
+          "id": "preview",
+          "path": "media/v1/kiara-dawn/preview.webp",
+          "bytes": 19266,
+          "sha256": "ac3a0d4a7e0542c87d207840f6fd8ace798db6983d86ec3de8277c62c2174fb6",
+          "mime": "image/webp",
+          "width": 512,
+          "height": 256
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "id": "photo-forest-slope",
+      "title": "Forest Slope",
+      "creator": "Andreas Mischok",
+      "license": "CC0 1.0"
+    },
+    {
+      "id": "sound-forest-breeze",
+      "title": "forest ambience constant breeze",
+      "creator": "kyles",
+      "license": "CC0 1.0"
+    },
+    {
+      "id": "photo-blouberg-sunrise-2",
+      "title": "Blouberg Sunrise 2",
+      "creator": "Greg Zaal, Rico Cilliers",
+      "license": "CC0 1.0"
+    },
+    {
+      "id": "sound-small-waves",
+      "title": "Morning beach sounds at Mactan Cebu 2023-11, gentle small waves",
+      "creator": "mellow_minx",
+      "license": "CC0 1.0"
+    },
+    {
+      "id": "photo-kiara-1-dawn",
+      "title": "Kiara 1 Dawn",
+      "creator": "Greg Zaal",
+      "license": "CC0 1.0"
+    },
+    {
+      "id": "sound-grass-wind",
+      "title": "Wind is blowing in the grass of a patagonian plain",
+      "creator": "felix.blume",
+      "license": "CC0 1.0"
+    }
+  ]
+}
