@@ -12,7 +12,7 @@ async function wearHeadset(page: Page): Promise<void> {
   await page.addInitScript(() => {
     const IWER = (window as any).IWER;
     const device = new IWER.XRDevice(IWER.metaQuest2);
-    device.installRuntime();
+    device.installRuntime({ forceInstall: true });
     (window as any).headset = device;
     // Keep the drawn picture readable, and count sounds that are playing.
     const getContext = HTMLCanvasElement.prototype.getContext as any;
