@@ -112,9 +112,13 @@ const VARIANT_FIELDS = [
 const CREDIT_FIELDS = ['id', 'title', 'creator', 'license'] as const;
 const FILE_FIELDS = VARIANT_FIELDS.filter((field) => field !== 'id' && field !== 'path');
 
+// Cloned, so that later changes to the caller's document cannot reach a catalog
+// that has already passed validation.
 function pick<T extends object>(row: T, fields: readonly (keyof T)[]): T {
-  return Object.fromEntries(
-    fields.filter((field) => field in row).map((field) => [field, row[field]]),
+  return structuredClone(
+    Object.fromEntries(
+      fields.filter((field) => field in row).map((field) => [field, row[field]]),
+    ),
   ) as T;
 }
 

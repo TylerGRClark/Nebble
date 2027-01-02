@@ -71,6 +71,19 @@ describe('catalog', () => {
     expect(store.offer(draft((d) => (d.schemaVersion = 2)))).toBe(false);
     expect(store.current()?.revision).toBe(1);
   });
+
+  it('is not changed by later edits to the document it was read from', () => {
+    const store = createCatalogStore({ pilot: true });
+    const data = draft();
+    store.offer(data);
+    data.packs[0].sceneIds.push('invalid');
+    data.scenes[0].tags.push('changed');
+    data.assets[0].sourceIds.push('unknown');
+    expect(store.offer(data)).toBe(false);
+    expect(store.current()?.packs.get('starter')?.sceneIds).toEqual(['trial']);
+    expect(store.current()?.scenes.get('trial')?.tags).toEqual(['forest', 'quiet']);
+    expect(store.current()?.assets.get('trees')?.sourceIds).toEqual(['sample-trees']);
+  });
 });
 
 describe('access', () => {
