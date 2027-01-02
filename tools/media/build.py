@@ -10,11 +10,14 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import imageio_ffmpeg
 import numpy as np
 from PIL import Image
+
+from publish import publish
 
 ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / "public"
@@ -56,9 +59,10 @@ def resize_wrapped(image, width):
 
 
 def variant(path, name, mime, **extra):
+    # path is <staging>/media/v<revision>/<scene>/<file>.
     return {
         "id": name,
-        "path": path.relative_to(PUBLIC).as_posix(),
+        "path": path.relative_to(path.parents[3]).as_posix(),
         "bytes": path.stat().st_size,
         "sha256": digest(path),
         "mime": mime,
@@ -125,13 +129,13 @@ def sound(source, folder):
     return variant(path, "loop", "audio/ogg", durationSeconds=LOOP_SECONDS)
 
 
-def main(originals):
+def main(originals, staged):
     recipe = json.loads(Path(__file__).with_name("recipe.json").read_text())
     revision = recipe["revision"]
     scenes, assets, credits = [], [], []
     for entry in recipe["scenes"]:
         scene = entry["id"]
-        folder = PUBLIC / "media" / f"v{revision}" / scene
+        folder = staged / "media" / f"v{revision}" / scene
         folder.mkdir(parents=True, exist_ok=True)
 
         # Pillow writes no metadata unless asked, so camera data is dropped.
@@ -169,10 +173,13 @@ def main(originals):
         "assets": assets,
         "credits": credits,
     }
+    # Media first, catalog last: a stopped run leaves the old catalog intact.
+    publish(staged, PUBLIC)
     (PUBLIC / "catalog.json").write_text(json.dumps(catalog, indent=2) + "\n")
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
-    main(Path(sys.argv[1]).expanduser())
+    with tempfile.TemporaryDirectory() as staging:
+        main(Path(sys.argv[1]).expanduser(), Path(staging))
