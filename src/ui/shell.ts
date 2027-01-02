@@ -7,7 +7,7 @@ const MESSAGES: Record<XrState, string> = {
   unsupported: 'VR is not available here. Open this page in your headset browser.',
   ready: 'Ready when you are.',
   starting: 'Starting VR…',
-  running: 'You are in VR. Use the headset menu button to leave.',
+  running: 'You are in VR. Press the trigger to show the buttons.',
   failed: 'VR did not start. Try again.',
 };
 
@@ -20,7 +20,7 @@ export function showState(
   // The picture must be in hand before VR can be offered.
   const usable = state === 'ready' || state === 'failed';
   let message = MESSAGES[state];
-  if (usable && picture === 'loading') message = 'Loading the picture…';
+  if (usable && picture === 'loading') message = 'Loading the place…';
   if (usable && picture === 'failed') message = 'The picture did not load. Choose it again.';
   status.textContent = message;
   button.disabled = state !== 'running' && !(usable && picture === 'ready');

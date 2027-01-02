@@ -33,13 +33,13 @@ test('lists the places and waits for the picture before offering VR', async ({ p
   await fakeXr(page, true);
   let release = () => {};
   const held = new Promise<void>((resolve) => (release = resolve));
-  await page.route('**/standard.webp', async (route) => {
+  await page.route('**/{standard,high}.webp', async (route) => {
     await held;
     await route.continue();
   });
   await page.goto('/');
   await expect(page.getByRole('radio')).toHaveCount(3);
-  await expect(page.getByRole('status')).toContainText('Loading the picture');
+  await expect(page.getByRole('status')).toContainText('Loading the place');
   await expect(page.getByRole('button', { name: 'Enter VR' })).toBeDisabled();
   release();
   await expect(page.getByRole('button', { name: 'Enter VR' })).toBeEnabled();
@@ -47,10 +47,17 @@ test('lists the places and waits for the picture before offering VR', async ({ p
 
 test('refuses a picture that does not match and recovers on another choice', async ({ page }) => {
   await fakeXr(page, true);
-  await page.route('**/forest-slope/standard.webp', (route) => route.fulfill({ body: 'wrong' }));
+  await page.route('**/forest-slope/{standard,high}.webp', (route) => route.fulfill({ body: 'wrong' }));
   await page.goto('/');
   await expect(page.getByRole('status')).toContainText('did not load');
   await expect(page.getByRole('button', { name: 'Enter VR' })).toBeDisabled();
   await page.getByRole('radio', { name: 'Beach at sunrise' }).check();
+  await expect(page.getByRole('button', { name: 'Enter VR' })).toBeEnabled();
+});
+
+test('offers VR without waiting for a stalled recording', async ({ page }) => {
+  await fakeXr(page, true);
+  await page.route('**/loop.ogg', () => {});
+  await page.goto('/');
   await expect(page.getByRole('button', { name: 'Enter VR' })).toBeEnabled();
 });

@@ -1,3 +1,5 @@
+import { createAmbience } from './audio/ambience';
+import { createSceneSound } from './audio/scene-sound';
 import type { Catalog, Scene } from './content/catalog';
 import { createCatalogStore } from './content/catalog-store';
 import { fetchVerified } from './content/media';
@@ -18,10 +20,14 @@ const status = element<HTMLElement>('#status');
 const button = element<HTMLButtonElement>('#enter');
 const places = element<HTMLFieldSetElement>('#places');
 const sharp = element<HTMLInputElement>('#sharp');
+const soundOn = element<HTMLInputElement>('#sound');
+const soundNote = element<HTMLElement>('#sound-note');
+const ambience = createAmbience();
 
 const maxWidth = drawableWidth();
 const sharpSupported = maxWidth >= 8192;
 if (!sharpSupported) {
+  sharp.checked = false;
   sharp.parentElement?.append(' (not available on this device)');
   console.warn(`Sharper picture off: this device draws at most ${maxWidth} pixels wide`);
 }
@@ -39,7 +45,14 @@ function refresh(): void {
   sharp.disabled = busy || !sharpSupported;
 }
 
-const pictures = createLatestLoader<ImageBitmap>((next) => {
+/** What one place needs in memory. The sound is optional: silence still works. */
+interface Loaded {
+  picture: ImageBitmap;
+  bed: Promise<AudioBuffer | undefined>;
+  close(): void;
+}
+
+const pictures = createLatestLoader<Loaded>((next) => {
   loading = next;
   refresh();
 });
@@ -47,9 +60,11 @@ const pictures = createLatestLoader<ImageBitmap>((next) => {
 const controller = createXrController(
   navigator.xr,
   async (session) => {
-    const picture = pictures.current();
-    if (!picture || !chosen) throw new Error('No picture is ready');
-    return startPanoramaView(session, picture, chosen.yawDeg);
+    const loaded = pictures.current();
+    if (!loaded || !chosen) throw new Error('No picture is ready');
+    const bed = soundOn.checked ? loaded.bed : undefined;
+    const sound = createSceneSound(ambience, bed);
+    return startPanoramaView(session, loaded.picture, chosen.yawDeg, sound);
   },
   (next) => {
     state = next;
@@ -66,16 +81,37 @@ function choose(scene: Scene): void {
 
   const variants = catalog?.assets.get(scene.image)?.variants ?? [];
   const variant = pickPicture(variants, sharp.checked, maxWidth);
+  const recording = catalog?.assets.get(scene.audio)?.variants[0];
+  soundNote.textContent = '';
   void pictures.load(async (signal) => {
     if (!variant) throw new Error(`${scene.id} has no picture`);
+    // Not awaited: a slow recording must not keep anyone out of the place.
+    const bed = (async () => {
+      if (!recording) throw new Error(`${scene.id} has no sound`);
+      return ambience.decode(await fetchVerified(recording, signal));
+    })().catch((error: unknown) => {
+      if (!signal.aborted) {
+        console.warn('Sound did not load', error);
+        soundNote.textContent = 'The sound did not load. This place will be silent.';
+      }
+      return undefined;
+    });
     const bytes = await fetchVerified(variant, signal);
-    return createImageBitmap(new Blob([bytes], { type: variant.mime }), {
+    const picture = await createImageBitmap(new Blob([bytes], { type: variant.mime }), {
       imageOrientation: 'flipY',
     });
+    return { picture, bed, close: () => picture.close() };
   });
 }
 
 button.addEventListener('click', () => {
+  if (state !== 'running' && soundOn.checked) {
+    void ambience.unlock().then((playing) => {
+      soundNote.textContent = playing
+        ? ''
+        : 'The browser blocked sound. Press Enter VR again to retry, or untick Sound.';
+    });
+  }
   void (state === 'running' ? controller.exit() : controller.enter());
 });
 sharp.addEventListener('change', () => {
