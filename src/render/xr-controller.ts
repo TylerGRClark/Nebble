@@ -46,7 +46,8 @@ export function createXrController(
     let opened: XRSession;
     try {
       opened = await xr.requestSession('immersive-vr');
-    } catch {
+    } catch (error) {
+      console.warn('VR session refused', error);
       set('failed');
       return;
     }
@@ -72,7 +73,8 @@ export function createXrController(
       }
       view = started;
       set('running');
-    } catch {
+    } catch (error) {
+      console.warn('VR drawing did not start', error);
       if (ended) return;
       broken = true;
       await opened.end();

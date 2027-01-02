@@ -3,6 +3,7 @@ import { createCatalogStore } from './content/catalog-store';
 import { fetchVerified } from './content/media';
 import { createLatestLoader, type LoadState } from './render/latest-loader';
 import { startPanoramaView } from './render/panorama-view';
+import { drawableWidth, pickPicture } from './render/picture-choice';
 import { createXrController, type XrState } from './render/xr-controller';
 import './style.css';
 import { showCredits, showPlaces, showState } from './ui/shell';
@@ -18,6 +19,13 @@ const button = element<HTMLButtonElement>('#enter');
 const places = element<HTMLFieldSetElement>('#places');
 const sharp = element<HTMLInputElement>('#sharp');
 
+const maxWidth = drawableWidth();
+const sharpSupported = maxWidth >= 8192;
+if (!sharpSupported) {
+  sharp.parentElement?.append(' (not available on this device)');
+  console.warn(`Sharper picture off: this device draws at most ${maxWidth} pixels wide`);
+}
+
 let state: XrState = 'checking';
 let loading: LoadState = 'loading';
 let chosen: Scene | undefined;
@@ -28,7 +36,7 @@ function refresh(): void {
   // The picture in use must not be swapped out during a session.
   const busy = state === 'starting' || state === 'running';
   places.disabled = busy;
-  sharp.disabled = busy;
+  sharp.disabled = busy || !sharpSupported;
 }
 
 const pictures = createLatestLoader<ImageBitmap>((next) => {
@@ -57,10 +65,9 @@ function choose(scene: Scene): void {
   chosen = scene;
 
   const variants = catalog?.assets.get(scene.image)?.variants ?? [];
-  const id = sharp.checked ? 'high' : 'standard';
-  const variant = variants.find((candidate) => candidate.id === id);
+  const variant = pickPicture(variants, sharp.checked, maxWidth);
   void pictures.load(async (signal) => {
-    if (!variant) throw new Error(`${scene.id} has no ${id} picture`);
+    if (!variant) throw new Error(`${scene.id} has no picture`);
     const bytes = await fetchVerified(variant, signal);
     return createImageBitmap(new Blob([bytes], { type: variant.mime }), {
       imageOrientation: 'flipY',
