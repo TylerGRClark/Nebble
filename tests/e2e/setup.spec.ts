@@ -39,7 +39,7 @@ test('lists the places and waits for the picture before offering VR', async ({ p
   });
   await page.goto('/');
   await expect(page.getByRole('radio')).toHaveCount(3);
-  await expect(page.getByRole('status')).toContainText('Loading the picture');
+  await expect(page.getByRole('status')).toContainText('Loading the place');
   await expect(page.getByRole('button', { name: 'Enter VR' })).toBeDisabled();
   release();
   await expect(page.getByRole('button', { name: 'Enter VR' })).toBeEnabled();
