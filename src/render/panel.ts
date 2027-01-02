@@ -84,6 +84,10 @@ export function createPanel(label: (text: string) => Texture = drawLabel) {
       raycaster.set(origin, direction);
       return raycaster.intersectObjects([stay, leave])[0]?.object.name as MenuTarget;
     },
+    /** The next `show` places the panel afresh. */
+    recentre(): void {
+      group.visible = false;
+    },
     release(): void {
       geometry.dispose();
       stay.material.dispose();

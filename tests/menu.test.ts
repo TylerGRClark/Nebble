@@ -1,10 +1,16 @@
 import { Object3D, Texture } from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { createAmbience } from '../src/audio/ambience';
+import { createSceneSound } from '../src/audio/scene-sound';
 import { createPanel } from '../src/render/panel';
 import { createMenu } from '../src/session/menu';
 
-const effects = () => ({ pauseSound: vi.fn(), resumeSound: vi.fn(), leave: vi.fn() });
+const effects = () => ({
+  pauseSound: vi.fn(),
+  resumeSound: vi.fn(),
+  recentre: vi.fn(),
+  leave: vi.fn(),
+});
 
 describe('menu', () => {
   it('opens on a press, closes again, and leaves only from its button', () => {
@@ -27,6 +33,8 @@ describe('menu', () => {
     menu.select(undefined);
     expect(menu.state()).toBe('interrupted');
     expect(e.resumeSound).not.toHaveBeenCalled();
+    // A press that misses brings the panel to wherever the viewer now looks.
+    expect(e.recentre).toHaveBeenCalledOnce();
     menu.select('stay');
     expect(e.resumeSound).toHaveBeenCalledOnce();
     expect(menu.state()).toBe('closed');
@@ -53,6 +61,16 @@ describe('panel', () => {
     expect(panel.target(aim(-0.25))).toBe('stay');
     expect(panel.target(aim(0.25))).toBe('leave');
     expect(panel.target(aim(0, 0.5))).toBeUndefined();
+    // Moved only when asked: then it follows the viewer's new heading.
+    const behind = new Object3D();
+    behind.position.y = 1.6;
+    behind.rotation.y = Math.PI;
+    behind.updateMatrixWorld();
+    panel.show('interrupted', behind);
+    expect(panel.object.position.z).toBeLessThan(0);
+    panel.recentre();
+    panel.show('interrupted', behind);
+    expect(panel.object.position.z).toBeGreaterThan(0);
     panel.show('closed', head);
     expect(panel.target(aim(0.25))).toBeUndefined();
   });
@@ -82,5 +100,29 @@ describe('ambience', () => {
     ambience.stop();
     ambience.stop();
     expect(sources[1]!.stop).toHaveBeenCalledOnce();
+  });
+});
+
+describe('scene sound', () => {
+  const fake = () => ({
+    unlock: vi.fn(),
+    decode: vi.fn(),
+    start: vi.fn(),
+    pause: vi.fn(),
+    resume: vi.fn(),
+    stop: vi.fn(),
+  });
+
+  it('starts a recording that arrives late, but not one that arrives after leaving', async () => {
+    for (const leaveFirst of [false, true]) {
+      const ambience = fake();
+      let arrive = (_bed: AudioBuffer) => {};
+      const sound = createSceneSound(ambience, new Promise((resolve) => (arrive = resolve)));
+      sound.start();
+      if (leaveFirst) sound.stop();
+      arrive({} as AudioBuffer);
+      await Promise.resolve();
+      expect(ambience.start).toHaveBeenCalledTimes(leaveFirst ? 0 : 1);
+    }
   });
 });

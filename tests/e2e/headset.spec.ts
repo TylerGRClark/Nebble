@@ -35,6 +35,16 @@ async function wearHeadset(page: Page): Promise<void> {
   });
 }
 
+/** There is no graphics chip here, so use the small picture and allow time. */
+async function open(page: Page): Promise<void> {
+  test.setTimeout(120_000);
+  page.on('console', (message) => console.log(`[page] ${message.text()}`));
+  page.on('pageerror', (error) => console.log(`[page error] ${error.message}`));
+  await wearHeadset(page);
+  await page.goto('/');
+  await page.getByRole('checkbox', { name: /Sharper picture/ }).uncheck();
+}
+
 const playing = (page: Page) => page.evaluate(() => (window as any).playing.size as number);
 
 /** Aims the right controller from the eyes, in degrees, then pulls the trigger. */
@@ -66,8 +76,7 @@ async function press(page: Page, right: number, down: number): Promise<void> {
 }
 
 test('plays one loop in VR and leaves from the panel', async ({ page }, info) => {
-  await wearHeadset(page);
-  await page.goto('/');
+  await open(page);
   const enter = page.getByRole('button', { name: 'Enter VR' });
 
   for (let visit = 0; visit < 2; visit++) {
@@ -87,8 +96,7 @@ test('plays one loop in VR and leaves from the panel', async ({ page }, info) =>
 });
 
 test('stays silent in VR with sound switched off', async ({ page }) => {
-  await wearHeadset(page);
-  await page.goto('/');
+  await open(page);
   await page.getByRole('checkbox', { name: 'Sound' }).uncheck();
   await page.getByRole('button', { name: 'Enter VR' }).click();
   await expect(page.getByRole('status')).toContainText('You are in VR');

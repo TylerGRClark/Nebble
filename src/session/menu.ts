@@ -6,6 +6,8 @@ export type MenuTarget = 'stay' | 'leave' | undefined;
 export interface MenuEffects {
   pauseSound(): void;
   resumeSound(): void;
+  /** Bring the panel back in front of the viewer. */
+  recentre(): void;
   leave(): void;
 }
 
@@ -31,8 +33,12 @@ export function createMenu(effects: MenuEffects): Menu {
         return;
       }
       // After an interruption only the button resumes; a stray press must not.
-      if (state === 'interrupted' && target !== 'stay') return;
-      if (state === 'interrupted') effects.resumeSound();
+      if (state === 'interrupted' && target !== 'stay') {
+        effects.recentre();
+        return;
+      }
+      // Also retries sound that the browser had blocked.
+      if (state === 'interrupted' || target === 'stay') effects.resumeSound();
       state = 'closed';
     },
     interrupt() {

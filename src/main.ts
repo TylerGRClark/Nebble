@@ -1,4 +1,5 @@
 import { createAmbience } from './audio/ambience';
+import { createSceneSound } from './audio/scene-sound';
 import type { Catalog, Scene } from './content/catalog';
 import { createCatalogStore } from './content/catalog-store';
 import { fetchVerified } from './content/media';
@@ -47,7 +48,7 @@ function refresh(): void {
 /** What one place needs in memory. The sound is optional: silence still works. */
 interface Loaded {
   picture: ImageBitmap;
-  bed: AudioBuffer | undefined;
+  bed: Promise<AudioBuffer | undefined>;
   close(): void;
 }
 
@@ -62,12 +63,8 @@ const controller = createXrController(
     const loaded = pictures.current();
     if (!loaded || !chosen) throw new Error('No picture is ready');
     const bed = soundOn.checked ? loaded.bed : undefined;
-    return startPanoramaView(session, loaded.picture, chosen.yawDeg, {
-      start: () => bed && ambience.start(bed),
-      pause: ambience.pause,
-      resume: ambience.resume,
-      stop: ambience.stop,
-    });
+    const sound = createSceneSound(ambience, bed);
+    return startPanoramaView(session, loaded.picture, chosen.yawDeg, sound);
   },
   (next) => {
     state = next;
@@ -88,7 +85,8 @@ function choose(scene: Scene): void {
   soundNote.textContent = '';
   void pictures.load(async (signal) => {
     if (!variant) throw new Error(`${scene.id} has no picture`);
-    const sound = (async () => {
+    // Not awaited: a slow recording must not keep anyone out of the place.
+    const bed = (async () => {
       if (!recording) throw new Error(`${scene.id} has no sound`);
       return ambience.decode(await fetchVerified(recording, signal));
     })().catch((error: unknown) => {
@@ -102,12 +100,18 @@ function choose(scene: Scene): void {
     const picture = await createImageBitmap(new Blob([bytes], { type: variant.mime }), {
       imageOrientation: 'flipY',
     });
-    return { picture, bed: await sound, close: () => picture.close() };
+    return { picture, bed, close: () => picture.close() };
   });
 }
 
 button.addEventListener('click', () => {
-  if (state !== 'running') ambience.unlock();
+  if (state !== 'running' && soundOn.checked) {
+    void ambience.unlock().then((playing) => {
+      soundNote.textContent = playing
+        ? ''
+        : 'The browser blocked sound. Press Enter VR again to retry, or untick Sound.';
+    });
+  }
   void (state === 'running' ? controller.exit() : controller.enter());
 });
 sharp.addEventListener('change', () => {

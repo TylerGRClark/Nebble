@@ -1,8 +1,11 @@
 /** One looping sound bed. At most one source exists at any time. */
 
 export interface Ambience {
-  /** Call from a click, before anything asynchronous, or the browser stays muted. */
-  unlock(): void;
+  /**
+   * Call from a click, before anything asynchronous, or the browser stays muted.
+   * Resolves false when sound is still blocked.
+   */
+  unlock(): Promise<boolean>;
   decode(bytes: ArrayBuffer): Promise<AudioBuffer>;
   start(bed: AudioBuffer): void;
   /** Keeps the place in the loop. */
@@ -27,7 +30,13 @@ export function createAmbience(context: AudioContext = new AudioContext()): Ambi
   }
 
   return {
-    unlock: () => void context.resume().catch(warn),
+    unlock() {
+      // A blocked resume may never settle, so give up after a moment.
+      const waited = new Promise<void>((resolve) => setTimeout(resolve, 1000));
+      return Promise.race([context.resume().catch(warn), waited]).then(
+        () => context.state === 'running',
+      );
+    },
     decode: (bytes) => context.decodeAudioData(bytes),
     start(bed) {
       stop();

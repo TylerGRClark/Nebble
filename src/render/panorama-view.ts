@@ -11,17 +11,11 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three';
+import type { ViewSound } from '../audio/scene-sound';
 import { createMenu } from '../session/menu';
 import { createPanel } from './panel';
 import { createPanoramaSphere } from './sphere';
 import type { Releasable } from './xr-controller';
-
-export interface ViewSound {
-  start(): void;
-  pause(): void;
-  resume(): void;
-  stop(): void;
-}
 
 /**
  * @param picture decoded upside down, as WebGL reads it. It stays owned by the
@@ -46,6 +40,7 @@ export async function startPanoramaView(
   const menu = createMenu({
     pauseSound: () => sound.pause(),
     resumeSound: () => sound.resume(),
+    recentre: () => panel.recentre(),
     leave: () => void session.end(),
   });
   const rayGeometry = new BufferGeometry().setFromPoints([new Vector3(), new Vector3(0, 0, -2)]);
@@ -59,6 +54,8 @@ export async function startPanoramaView(
   // A hidden or blurred session means the viewer is elsewhere.
   const visibility = () => {
     if (session.visibilityState !== 'visible') menu.interrupt();
+    // The viewer may have turned or recentred while away.
+    else panel.recentre();
   };
   session.addEventListener('visibilitychange', visibility);
 
