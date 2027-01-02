@@ -19,4 +19,12 @@ def publish(staged, public):
     for path in files:
         target = public / path.relative_to(staged)
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(path, target)
+        if target.exists():
+            continue
+        # Rename into place, so a final path is either absent or complete.
+        partial = target.with_name(target.name + ".partial")
+        try:
+            shutil.copyfile(path, partial)
+            partial.replace(target)
+        finally:
+            partial.unlink(missing_ok=True)
