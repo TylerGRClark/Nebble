@@ -16,7 +16,7 @@ pnpm build
 
 ## Headset access
 
-WebXR needs HTTPS (or `localhost`), so a headset cannot use a plain network address. The test site is hosted on Cloudflare as static files, configured in [wrangler.jsonc](../wrangler.jsonc). Cloudflare builds and publishes `main` once the repository is connected in its dashboard (build command `pnpm build`, deploy command `npx wrangler deploy`). Its address is not recorded yet. Anyone with the link can open it.
+WebXR needs HTTPS (or `localhost`), so a headset cannot use a plain network address. The test site is hosted on Cloudflare as static files, configured in [wrangler.jsonc](../wrangler.jsonc). Cloudflare builds and publishes `main` on each merge (build command `pnpm run build`, deploy command `npx wrangler deploy`). The test site is <https://nebble.tyler-clark2.workers.dev>. Anyone with the link can open it.
 
 ## Where code goes
 
