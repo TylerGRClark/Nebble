@@ -15,6 +15,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Node types must match the Node version in .nvmrc. Change both together.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       app:
         patterns: ["*"]

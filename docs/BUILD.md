@@ -1,9 +1,9 @@
 # Building the app
 
-Needs Linux, Git and the Node version in [.nvmrc](../.nvmrc). Corepack, which ships with that Node, provides the pnpm version pinned in `package.json`.
+Needs Linux, Git and the Node version in [.nvmrc](../.nvmrc). That Node does not ship with pnpm, so install it once. It then uses the version pinned in `package.json`.
 
 ```sh
-corepack enable
+npm install --global pnpm
 pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm test
