@@ -20,4 +20,4 @@ WebXR needs HTTPS (or `localhost`), so a headset cannot use a plain network addr
 
 ## Where code goes
 
-Module responsibilities are listed in the [phase 01 contract](handbook/phases/01/Contract.md#repository-and-release-discipline). A folder is added when its first code lands. Today there are `src/render` (headset session and drawing), `src/ui` (the page) and `src/content` (catalog reading and access decisions). The app does not load a catalog yet.
+Module responsibilities are listed in the [phase 01 contract](handbook/phases/01/Contract.md#repository-and-release-discipline). A folder is added when its first code lands. Today there are `src/render` (headset session and drawing), `src/ui` (the page) and `src/content` (catalog reading and access decisions). The app does not load a catalog yet. `public/` holds the published catalog and media, made with the [media tool](../tools/media/README.md).

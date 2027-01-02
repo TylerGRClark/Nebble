@@ -1,0 +1,89 @@
+{
+  "revision": 1,
+  "scenes": [
+    {
+      "id": "forest-slope",
+      "title": "Forest slope",
+      "yawDeg": 0,
+      "setting": "woodland",
+      "tags": [
+        "forest",
+        "quiet"
+      ],
+      "image": {
+        "source": "photo-forest-slope",
+        "file": "forest_slope.jpg",
+        "sha256": "d6ed6cbd2458979198403cd63f6774308eb49571b8f637da47339cad7339589a",
+        "title": "Forest Slope",
+        "creator": "Andreas Mischok",
+        "license": "CC0 1.0",
+        "url": "https://polyhaven.com/a/forest_slope"
+      },
+      "audio": {
+        "source": "sound-forest-breeze",
+        "file": "forest_breeze.mp3",
+        "sha256": "f73046b5ae13c95205b6be66c625bb48c12ee2f05f5e4907ba507f0fe50aa2a7",
+        "title": "forest ambience constant breeze",
+        "creator": "kyles",
+        "license": "CC0 1.0",
+        "url": "https://freesound.org/people/kyles/sounds/637559/"
+      }
+    },
+    {
+      "id": "blouberg-sunrise",
+      "title": "Beach at sunrise",
+      "yawDeg": 0,
+      "setting": "coast",
+      "tags": [
+        "beach",
+        "waves"
+      ],
+      "image": {
+        "source": "photo-blouberg-sunrise-2",
+        "file": "blouberg_sunrise_2.jpg",
+        "sha256": "3e0722f1cf7ec79ecc64ca488a68cbf9f8d37d798ffa4cfe1dd420535a23d6c9",
+        "title": "Blouberg Sunrise 2",
+        "creator": "Greg Zaal, Rico Cilliers",
+        "license": "CC0 1.0",
+        "url": "https://polyhaven.com/a/blouberg_sunrise_2"
+      },
+      "audio": {
+        "source": "sound-small-waves",
+        "file": "small_waves.mp3",
+        "sha256": "f9a1d6c7ce34781bf0e78ce681b33473dbafa60d8010f6b16959c8f3d4891891",
+        "title": "Morning beach sounds at Mactan Cebu 2023-11, gentle small waves",
+        "creator": "mellow_minx",
+        "license": "CC0 1.0",
+        "url": "https://freesound.org/people/mellow_minx/sounds/711024/"
+      }
+    },
+    {
+      "id": "kiara-dawn",
+      "title": "Dawn over the valley",
+      "yawDeg": 50,
+      "setting": "mountain",
+      "tags": [
+        "dawn",
+        "open"
+      ],
+      "image": {
+        "source": "photo-kiara-1-dawn",
+        "file": "kiara_1_dawn.jpg",
+        "sha256": "57b73d1e8e36c2d1e41cc2a0f8e790d57c8ce391fdd808601b160e2c53160226",
+        "title": "Kiara 1 Dawn",
+        "creator": "Greg Zaal",
+        "license": "CC0 1.0",
+        "url": "https://polyhaven.com/a/kiara_1_dawn"
+      },
+      "audio": {
+        "source": "sound-grass-wind",
+        "file": "grass_wind.mp3",
+        "sha256": "b87e5ffebde5ad477e4b33b35ef964cda21946d712ae0a5dd027455e67e08aa9",
+        "title": "Wind is blowing in the grass of a patagonian plain",
+        "creator": "felix.blume",
+        "license": "CC0 1.0",
+        "url": "https://freesound.org/people/felix.blume/sounds/139337/"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Only for rebuilding published media. The app and CI do not need these.
+pillow==13.0.0
+numpy==2.6.0
+imageio-ffmpeg==0.8.2
