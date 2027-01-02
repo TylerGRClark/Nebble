@@ -28,3 +28,29 @@ test('offers another try when VR does not start', async ({ page }) => {
   await expect(page.getByRole('status')).toContainText('VR did not start');
   await expect(page.getByRole('button', { name: 'Enter VR' })).toBeEnabled();
 });
+
+test('lists the places and waits for the picture before offering VR', async ({ page }) => {
+  await fakeXr(page, true);
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/standard.webp', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/');
+  await expect(page.getByRole('radio')).toHaveCount(3);
+  await expect(page.getByRole('status')).toContainText('Loading the picture');
+  await expect(page.getByRole('button', { name: 'Enter VR' })).toBeDisabled();
+  release();
+  await expect(page.getByRole('button', { name: 'Enter VR' })).toBeEnabled();
+});
+
+test('refuses a picture that does not match and recovers on another choice', async ({ page }) => {
+  await fakeXr(page, true);
+  await page.route('**/forest-slope/standard.webp', (route) => route.fulfill({ body: 'wrong' }));
+  await page.goto('/');
+  await expect(page.getByRole('status')).toContainText('did not load');
+  await expect(page.getByRole('button', { name: 'Enter VR' })).toBeDisabled();
+  await page.getByRole('radio', { name: 'Beach at sunrise' }).check();
+  await expect(page.getByRole('button', { name: 'Enter VR' })).toBeEnabled();
+});
